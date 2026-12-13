@@ -82,11 +82,13 @@ function findNodePosition(
     const node2Position = findNodePosition(graph, node2)!;
     const midX = (node1Position.x! + node2Position.x!) / 2;
     const midY = (node1Position.y! + node2Position.y!) / 2;
+    graph.set(target, { x: midX, y: midY, from: null, between: null });
     return { x: midX, y: midY };
   } else if (value.from) {
     const nodePosition = findNodePosition(graph, value.from.node);
     const newX = nodePosition.x + value.from.x;
     const newY = nodePosition.y + value.from.y;
+    graph.set(target, { x: newX, y: newY, from: null, between: null });
     return { x: newX, y: newY };
   }
 
@@ -100,7 +102,7 @@ function findShovel(rows: string[]) {
     console.log(JSON.stringify(value, null, 2));
   }
 
-  return findNodePosition(graph, "SHOVEL");
+  return findNodePosition(graph, "CGCSW");
 }
 
 const INPUT_PATH = path.join(__dirname, "input.txt");
