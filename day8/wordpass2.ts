@@ -44,9 +44,27 @@ function findStep(position: number, seedLength: number) {
   return low;
 }
 
+function getCharacter(seed: string, position: number) {
+  const step = findStep(position, seed.length);
+  const sourceStart = step;
+  const sourceEnd = 2 * step - 1;
+  const currentLength = seed.length + (step * (step + 1)) / 2;
+  const previousLength = seed.length + ((step - 1) * step) / 2;
+  const offsetStart = previousLength + 1;
+  const offset = position - offsetStart;
+  let sourcePosition = sourceEnd - offset;
+  while (sourcePosition > seed.length) {
+    sourcePosition = getCharacter(seed, sourcePosition);
+  }
+
+  console.log("Your char will be at: ", sourcePosition);
+  return sourcePosition;
+}
+
 function generatePassword(rows: string[]) {
   const [seedRaw, passwordStartRaw, passwordLengthRaw] = rows;
   const seed = seedRaw.split("Seed:")[1].trim();
+  getCharacter(seed, 200);
   const passwordStart = Number(
     passwordStartRaw.split("Password start:")[1].trim()
   );
@@ -92,3 +110,19 @@ console.log("Step will be found at", findStep(14, 5));
 // abcdeacb
 // abcdeacbedc
 // abcdeacbedccaed
+
+// so we need to find the string from a give position and length will be given
+
+// we find the step at which that length of string is generated
+
+// so we need to find the step where length is start_position + passwordLength
+
+// now once we have the step number suppose k we know that it will come from character at position k till k + step_number
+
+// now k can be also greater then seed string
+
+// so we go back and find previous step lets say k2
+
+// again we check k2 + step_number is less then seed string or not
+
+// we go back to the step till its in the bound and then we return the character
