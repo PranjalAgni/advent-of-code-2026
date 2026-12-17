@@ -46,7 +46,6 @@ function findStep(position: number, seedLength: number) {
 
 function getCharacter(seed: string, position: number) {
   const step = findStep(position, seed.length);
-  const sourceStart = step;
   const sourceEnd = 2 * step - 1;
   const currentLength = seed.length + (step * (step + 1)) / 2;
   const previousLength = seed.length + ((step - 1) * step) / 2;
@@ -75,34 +74,19 @@ function generatePassword(rows: string[]) {
 
   const requiredLength = passwordStart + passwordLength + 1;
 
-  let password = seed;
-  let N = password.length;
-  let step = 1;
-
-  while (N < requiredLength) {
-    const letters = password
-      .substring(step - 1, step - 1 + step)
-      .split("")
-      .reverse()
-      .join("");
-
-    password += letters;
-    N = password.length;
-    step += 1;
+  let answer = "";
+  for (let pos = passwordStart; pos <= requiredLength; pos++) {
+    const charPos = getCharacter(seed, pos);
+    answer += seed[charPos - 1];
   }
 
-  return password.substring(
-    passwordStart - 1,
-    passwordStart - 1 + passwordLength
-  );
+  return answer;
 }
 
 const INPUT_PATH = path.join(__dirname, "input.txt");
 const inputData = convertInputToList(await readInput(INPUT_PATH));
 const answer = generatePassword(inputData);
 console.log("Answer is here", answer);
-
-console.log("Step will be found at", findStep(14, 5));
 
 // abcde
 
